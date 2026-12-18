@@ -1,0 +1,105 @@
+<view class="pl-page" wx:if="{{playlist}}">
+  <!-- 顶部沉浸式头图 -->
+  <view class="pl-hero">
+    <image class="pl-hero-bg" src="{{playlist.cover}}" mode="aspectFill" />
+    <view class="pl-hero-mask"></view>
+
+    <view class="pl-nav" style="padding-top: {{statusBarHeight}}px;">
+      <view class="nav-back" bindtap="onBack">
+        <text class="nav-back-ico">‹</text>
+      </view>
+      <text class="nav-title text-ellipsis">{{playlist.name}}</text>
+      <view class="nav-right"></view>
+    </view>
+
+    <view class="pl-hero-body">
+      <image class="pl-cover" src="{{playlist.cover}}" mode="aspectFill" />
+      <view class="pl-info">
+        <text class="pl-name">{{playlist.name}}</text>
+        <view class="pl-creator-row">
+          <image class="pl-av" src="{{playlist.creator.avatarUrl}}" mode="aspectFill" />
+          <text class="pl-creator">{{playlist.creator.nickname}}</text>
+          <text class="pl-tag">精选</text>
+        </view>
+        <text class="pl-desc text-ellipsis">{{playlist.description}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 白色圆角列表卡片（叠在头图上） -->
+  <view class="pl-sheet">
+    <view class="pl-actions">
+      <view class="act-pill" bindtap="onShare">
+        <text>分享</text>
+        <text class="act-num">{{shareCount}}</text>
+      </view>
+      <view class="act-pill" bindtap="onOpenPlaylistComment">
+        <text>评论</text>
+        <text class="act-num">{{commentTotal}}</text>
+      </view>
+      <view class="act-pill {{isCollected ? 'act-on' : ''}}" bindtap="onToggleCollect">
+        <text>收藏</text>
+        <text class="act-num">{{collectCount}}</text>
+      </view>
+    </view>
+
+    <view class="list-toolbar">
+      <view class="play-all" bindtap="onPlayAll">
+        <view class="play-all-btn">
+          <image class="play-all-ico" src="/assets/icons/ic-play.png" />
+        </view>
+        <text class="play-all-text">播放全部 ({{playlist.trackCount}})</text>
+        <text class="play-all-meta">{{totalDurationText}}</text>
+      </view>
+    </view>
+
+    <view class="track-list">
+      <view
+        class="track-row {{currentId === item.id ? 'track-on' : ''}}"
+        wx:for="{{tracks}}"
+        wx:key="id"
+        data-index="{{index}}"
+        bindtap="onPlaySong"
+      >
+        <image class="track-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="track-body">
+          <text class="track-name text-ellipsis">{{item.name}}</text>
+          <view class="track-meta">
+            <text class="tag-sq">SQ</text>
+            <text class="track-artist text-ellipsis">{{item.artist}} · {{item.name}}</text>
+          </view>
+        </view>
+        <image
+          wx:if="{{item.isFavorite}}"
+          class="track-heart"
+          src="/assets/icons/ic-favorite-on.png"
+          mode="aspectFit"
+        />
+        <text class="track-more" data-id="{{item.id}}" catchtap="onOpenComment">⋯</text>
+      </view>
+    </view>
+
+    <view class="pl-scroll-bottom"></view>
+  </view>
+
+  <!-- 歌曲评论弹层 -->
+  <view class="comment-panel" wx:if="{{showComment}}">
+    <view class="comment-mask" bindtap="onCloseComment"></view>
+    <view class="comment-sheet">
+      <text class="sheet-title">{{commentSong.name}} · 评论</text>
+      <scroll-view scroll-y class="comment-list">
+        <view wx:if="{{comments.length === 0}}" class="empty-block">暂无评论</view>
+        <view class="cmt-item" wx:for="{{comments}}" wx:key="id">
+          <text class="cmt-user">{{item.nickName}}</text>
+          <text class="cmt-text">{{item.content}}</text>
+        </view>
+      </scroll-view>
+      <view class="comment-input-row">
+        <input placeholder="写评论..." value="{{commentInput}}" bindinput="onCommentInput" />
+        <button class="cmt-send" size="mini" bindtap="onSubmitComment">发送</button>
+      </view>
+    </view>
+  </view>
+
+  <mini-player id="miniPlayer" bind:openlist="onOpenPlaylistTab" />
+</view>

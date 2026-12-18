@@ -1,0 +1,73 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32rpx;
+  background: #F0F7FF;
+}
+
+.login-card {
+  width: 100%;
+  padding: 48rpx 40rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.title {
+  display: block;
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.desc {
+  display: block;
+  text-align: center;
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.avatar {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  display: block;
+}
+
+.submit {
+  margin-top: 48rpx;
+  background: #6BA3F7;
+  color: #fff;
+  border-radius: 8rpx;
+}
+
+.logged-preview {
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logged-name {
+  margin-top: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2D4A7A;
+}
+
+.logged-tip {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.logout {
+  margin-top: 16rpx;
+  background: transparent;
+  color: #888;
+  font-size: 26rpx;
+}
+
+.logout::after { border: none; }

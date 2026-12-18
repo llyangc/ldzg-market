@@ -1,0 +1,55 @@
+<view class="mini-player-wrap" wx:if="{{show}}">
+  <view class="mini-player {{currentSong ? '' : 'mini-player--empty'}}" bindtap="onTapBar">
+    <view class="mini-left">
+      <image
+        wx:if="{{currentSong}}"
+        class="cover"
+        src="{{currentSong.cover}}"
+        mode="aspectFill"
+      />
+      <view wx:else class="cover cover-placeholder"></view>
+    </view>
+
+    <view class="mini-info">
+      <block wx:if="{{currentSong}}">
+        <view class="info-top">
+          <text class="status-label">{{isPlaying ? '正在播放' : '已暂停'}}</text>
+          <view class="eq-bars {{isPlaying ? 'eq-bars--on' : ''}}">
+            <view class="eq-bar"></view>
+            <view class="eq-bar"></view>
+            <view class="eq-bar"></view>
+          </view>
+        </view>
+        <text class="lyric-line text-ellipsis">{{lyricText || currentSong.name}}</text>
+        <text class="meta text-ellipsis">{{currentSong.artist}}</text>
+      </block>
+      <block wx:else>
+        <text class="empty-title">未在播放</text>
+        <text class="empty-sub">点击歌曲开始播放</text>
+      </block>
+    </view>
+
+    <view class="mini-actions" wx:if="{{currentSong}}">
+      <view class="act-btn act-btn--plain" catchtap="onOpenList">
+        <view class="ico-list">
+          <view class="list-line"></view>
+          <view class="list-line"></view>
+          <view class="list-line"></view>
+        </view>
+      </view>
+      <view class="act-btn" catchtap="onTogglePlay">
+        <view wx:if="{{isPlaying}}" class="ico-pause">
+          <view class="pause-bar"></view>
+          <view class="pause-bar"></view>
+        </view>
+        <view wx:else class="ico-play"></view>
+      </view>
+      <view class="act-btn act-btn--plain" catchtap="onNext">
+        <view class="ico-skip ico-skip--next">
+          <view class="skip-tri skip-tri--right"></view>
+          <view class="skip-bar"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

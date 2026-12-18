@@ -1,0 +1,62 @@
+<view class="cmt-page">
+  <view class="cmt-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="cmt-nav-back" bindtap="onBack">
+      <text class="back-ico">‹</text>
+    </view>
+    <view class="cmt-nav-tabs">
+      <text class="nav-tab nav-tab--on">评论</text>
+      <text class="nav-tab">笔记<text class="nav-badge">0</text></text>
+    </view>
+    <view class="cmt-nav-right"></view>
+  </view>
+
+  <view class="cmt-head">
+    <text class="cmt-head-title">评论({{commentCount}})</text>
+    <view class="cmt-sort">
+      <text class="sort-item {{sort==='rec'?'sort-on':''}}" data-sort="rec" bindtap="onSortChange">推荐</text>
+      <text class="sort-item {{sort==='hot'?'sort-on':''}}" data-sort="hot" bindtap="onSortChange">最热</text>
+      <text class="sort-item {{sort==='latest'?'sort-on':''}}" data-sort="latest" bindtap="onSortChange">最新</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="cmt-scroll" enhanced show-scrollbar="{{false}}">
+    <view wx:if="{{comments.length===0}}" class="cmt-empty">暂无评论，快来抢沙发吧</view>
+    <view class="cmt-item" wx:for="{{comments}}" wx:key="id">
+      <image class="cmt-avatar" src="{{item.avatarUrl}}" mode="aspectFill" />
+      <view class="cmt-main">
+        <view class="cmt-top">
+          <text class="cmt-nick">{{item.nickName}}</text>
+          <view class="cmt-like" data-id="{{item.id}}" catchtap="onLikeComment">
+            <text class="like-num">{{item.likeCount || 0}}</text>
+            <text class="like-ico {{item.likedByMe?'like-on':''}}">赞</text>
+          </view>
+        </view>
+        <text class="cmt-meta">{{item.timeText}} · {{item.location || '未知'}}</text>
+        <text class="cmt-content">{{item.content}}</text>
+      </view>
+    </view>
+    <view class="cmt-scroll-bottom"></view>
+  </scroll-view>
+
+  <view class="cmt-bottom">
+    <scroll-view scroll-x class="tag-scroll" show-scrollbar="{{false}}">
+      <text class="tag-pill tag-topic"># 话题</text>
+      <text class="tag-pill"># {{song.name}}</text>
+      <text class="tag-pill"># {{song.artist}}</text>
+      <text class="tag-pill"># 今日单曲循环</text>
+    </scroll-view>
+    <view class="cmt-input-bar">
+      <input
+        class="cmt-input"
+        placeholder="爱评论的人粉丝更多～"
+        value="{{commentInput}}"
+        bindinput="onCommentInput"
+        confirm-type="send"
+        bindconfirm="onSubmitComment"
+      />
+      <button class="cmt-send-btn" bindtap="onSubmitComment">发送</button>
+    </view>
+  </view>
+
+  <mini-player id="miniPlayer" bind:openlist="onOpenPlaylistTab" />
+</view>

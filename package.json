@@ -1,0 +1,11 @@
+{
+  "name": "musicprogram",
+  "version": "1.0.0",
+  "description": "微音乐微信小程序",
+  "main": "app.js",
+  "scripts": {
+    "sync:cache": "python scripts/sync_bugpk_cache.py"
+  },
+  "license": "ISC",
+  "private": true
+}

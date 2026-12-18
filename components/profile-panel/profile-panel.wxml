@@ -1,0 +1,79 @@
+<scroll-view scroll-y class="profile-panel" enhanced show-scrollbar="{{false}}">
+  <view class="profile-hero">
+    <view class="hero-bg"></view>
+    <image class="hero-avatar" src="{{displayUser.avatarUrl}}" mode="aspectFill" bindtap="onWxLogin" />
+    <text class="hero-name">{{isLoggedIn ? displayUser.nickName : '未登录'}}</text>
+    <view class="hero-stats">
+      <view class="stat-item">
+        <text class="stat-num">{{followCount}}</text>
+        <text class="stat-label">关注</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{fanCount}}</text>
+        <text class="stat-label">粉丝</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num">{{favoriteSongCount}}</text>
+        <text class="stat-label">收藏</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-num stat-num--sm">{{listenDisplay}}</text>
+        <text class="stat-label">听歌</text>
+      </view>
+    </view>
+    <view class="hero-login-row">
+      <button wx:if="{{!isLoggedIn}}" class="login-btn" bindtap="onWxLogin">微信授权登录</button>
+      <button wx:else class="logout-btn" bindtap="onLogout">退出登录</button>
+    </view>
+  </view>
+
+  <view class="quick-actions">
+    <view class="action-item" bindtap="onQuickRecent">
+      <view class="action-icon action-icon--clock"></view>
+      <text>最近</text>
+    </view>
+    <view class="action-item" bindtap="onQuickLocal">
+      <view class="action-icon action-icon--folder"></view>
+      <text>本地</text>
+    </view>
+    <view class="action-item" bindtap="onQuickSearch">
+      <view class="action-icon action-icon--search"></view>
+      <text>搜索</text>
+    </view>
+    <view class="action-item" bindtap="onQuickMore">
+      <view class="action-icon action-icon--grid"></view>
+      <text>更多</text>
+    </view>
+  </view>
+
+  <view class="music-block">
+    <text class="block-title">音乐</text>
+    <view class="sub-tabs">
+      <text class="sub-tab {{musicSubTab === 0 ? 'sub-tab--on' : ''}}" data-tab="0" bindtap="onSwitchSubTab">最近</text>
+      <text class="sub-tab {{musicSubTab === 1 ? 'sub-tab--on' : ''}}" data-tab="1" bindtap="onSwitchSubTab">创建</text>
+      <text class="sub-tab {{musicSubTab === 2 ? 'sub-tab--on' : ''}}" data-tab="2" bindtap="onSwitchSubTab">收藏</text>
+    </view>
+
+    <view wx:if="{{displayList.length === 0}}" class="empty-tip">暂无内容</view>
+    <view
+      class="list-row"
+      wx:for="{{displayList}}"
+      wx:key="id"
+      data-type="{{item.type}}"
+      data-id="{{item.id}}"
+      bindtap="onTapItem"
+    >
+      <image class="list-cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="list-info">
+        <text class="list-title text-ellipsis">{{item.title}}</text>
+        <text class="list-sub text-ellipsis">{{item.sub}}</text>
+      </view>
+      <text class="list-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="panel-bottom"></view>
+</scroll-view>

@@ -1,0 +1,279 @@
+.profile-panel {
+  height: 100%;
+  background: #F5F9FF;
+  box-sizing: border-box;
+}
+
+.profile-hero {
+  position: relative;
+  padding: 40rpx 24rpx 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #6BA3F7 0%, #A8C8FF 55%, #F5F9FF 100%);
+  opacity: 0.35;
+}
+
+.hero-avatar {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  border: 6rpx solid #fff;
+  box-shadow: 0 8rpx 24rpx rgba(107, 163, 247, 0.25);
+  background: #E8F4FF;
+}
+
+.hero-name {
+  position: relative;
+  margin-top: 20rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2D4A7A;
+}
+
+.hero-stats {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 28rpx;
+  padding: 16rpx 8rpx;
+  width: 100%;
+  justify-content: center;
+}
+
+.stat-item {
+  flex: 1;
+  text-align: center;
+}
+
+.stat-num {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #2D4A7A;
+}
+
+.stat-num--sm {
+  font-size: 26rpx;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: #64748B;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 40rpx;
+  background: #CBD5E1;
+}
+
+.hero-login-row {
+  position: relative;
+  margin-top: 24rpx;
+}
+
+.login-btn,
+.logout-btn {
+  margin: 0;
+  padding: 0 40rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  font-size: 26rpx;
+  border-radius: 32rpx;
+}
+
+.login-btn {
+  background: #6BA3F7;
+  color: #fff;
+}
+
+.logout-btn {
+  background: #fff;
+  color: #64748B;
+  border: 1rpx solid #E0EDFF;
+}
+
+.login-btn::after,
+.logout-btn::after {
+  border: none;
+}
+
+.quick-actions {
+  display: flex;
+  margin: 0 24rpx 20rpx;
+  padding: 24rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 1rpx solid #E8F4FF;
+}
+
+.action-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  font-size: 24rpx;
+  color: #64748B;
+}
+
+.action-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 16rpx;
+  background: #E8F4FF;
+  position: relative;
+}
+
+.action-icon--clock::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 28rpx;
+  height: 28rpx;
+  margin: -14rpx 0 0 -14rpx;
+  border: 3rpx solid #6BA3F7;
+  border-radius: 50%;
+}
+
+.action-icon--folder::after {
+  content: '';
+  position: absolute;
+  left: 14rpx;
+  top: 18rpx;
+  width: 28rpx;
+  height: 20rpx;
+  border: 3rpx solid #6BA3F7;
+  border-radius: 4rpx;
+}
+
+.action-icon--search::after {
+  content: '';
+  position: absolute;
+  left: 16rpx;
+  top: 16rpx;
+  width: 20rpx;
+  height: 20rpx;
+  border: 3rpx solid #6BA3F7;
+  border-radius: 50%;
+}
+
+.action-icon--grid::after {
+  content: '';
+  position: absolute;
+  left: 14rpx;
+  top: 14rpx;
+  width: 10rpx;
+  height: 10rpx;
+  background: #6BA3F7;
+  box-shadow: 16rpx 0 0 #6BA3F7, 0 16rpx 0 #6BA3F7, 16rpx 16rpx 0 #A8C8FF;
+}
+
+.music-block {
+  margin: 0 24rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  border: 1rpx solid #E8F4FF;
+}
+
+.block-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2D4A7A;
+  margin-bottom: 16rpx;
+}
+
+.sub-tabs {
+  display: flex;
+  gap: 32rpx;
+  margin-bottom: 20rpx;
+  border-bottom: 1rpx solid #F0F7FF;
+  padding-bottom: 12rpx;
+}
+
+.sub-tab {
+  font-size: 28rpx;
+  color: #94A3B8;
+  padding-bottom: 8rpx;
+}
+
+.sub-tab--on {
+  color: #6BA3F7;
+  font-weight: 600;
+  border-bottom: 4rpx solid #6BA3F7;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #F0F7FF;
+}
+
+.list-row:last-child {
+  border-bottom: none;
+}
+
+.list-cover {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  background: #E8F4FF;
+  flex-shrink: 0;
+}
+
+.list-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-title {
+  display: block;
+  font-size: 30rpx;
+  color: #334155;
+}
+
+.list-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #94A3B8;
+}
+
+.list-arrow {
+  font-size: 36rpx;
+  color: #CBD5E1;
+  margin-left: 8rpx;
+}
+
+.empty-tip {
+  padding: 40rpx 0;
+  text-align: center;
+  font-size: 26rpx;
+  color: #94A3B8;
+}
+
+.panel-bottom {
+  height: 140rpx;
+  padding-bottom: calc(108rpx + env(safe-area-inset-bottom));
+}
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

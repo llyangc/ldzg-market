@@ -1,0 +1,49 @@
+<view class="ai-panel">
+  <view class="ai-header">
+    <text class="ai-title">音乐助手</text>
+    <text class="ai-desc">推荐歌曲 · 写歌词 · 找歌手</text>
+  </view>
+
+  <scroll-view scroll-y class="chat-list" scroll-into-view="{{scrollIntoView}}" scroll-with-animation>
+    <view
+      wx:for="{{messages}}"
+      wx:key="id"
+      id="{{item.id}}"
+      class="msg-row {{item.role === 'user' ? 'msg-row--user' : 'msg-row--bot'}}"
+    >
+      <view class="msg-bubble {{item.role === 'user' ? 'msg-bubble--user' : 'msg-bubble--bot'}}">
+        <text>{{item.content}}</text>
+      </view>
+    </view>
+    <view wx:if="{{sending}}" class="msg-row msg-row--bot">
+      <view class="msg-bubble msg-bubble--bot">
+        <text>正在回复...</text>
+      </view>
+    </view>
+    <view class="chat-bottom-gap"></view>
+  </scroll-view>
+
+  <view class="quick-row">
+    <scroll-view scroll-x enable-flex class="quick-scroll">
+      <view
+        class="quick-chip"
+        wx:for="{{quickPrompts}}"
+        wx:key="*this"
+        data-text="{{item}}"
+        bindtap="onQuickTap"
+      >{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <view class="input-row">
+    <input
+      class="chat-input"
+      placeholder="输入问题..."
+      value="{{inputValue}}"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="onSend"
+    />
+    <button class="send-btn" size="mini" bindtap="onSend" disabled="{{sending}}">发送</button>
+  </view>
+</view>

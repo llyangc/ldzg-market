@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/search/index",
+    "pages/playlist/index",
+    "pages/comment/index",
+    "pages/login/index",
+    "pages/ai/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "微音乐",
+    "navigationBarBackgroundColor": "#E8F4FF",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F9FF",
+    "backgroundTextStyle": "dark"
+  },
+  "requiredBackgroundModes": ["audio"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

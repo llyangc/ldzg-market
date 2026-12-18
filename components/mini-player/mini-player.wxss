@@ -1,0 +1,217 @@
+.mini-player-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1rpx solid #E0EDFF;
+  box-shadow: 0 -4rpx 24rpx rgba(107, 163, 247, 0.1);
+}
+
+.mini-player {
+  display: flex;
+  align-items: center;
+  min-height: 108rpx;
+  padding: 12rpx 24rpx 12rpx 16rpx;
+  box-sizing: border-box;
+}
+
+.mini-player--empty {
+  opacity: 0.92;
+}
+
+.mini-left {
+  flex-shrink: 0;
+  margin-right: 16rpx;
+}
+
+.cover {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  background: #E8F4FF;
+}
+
+.cover-placeholder {
+  background: linear-gradient(135deg, #E8F4FF, #D6E8FF);
+}
+
+.mini-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.info-top {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  margin-bottom: 2rpx;
+}
+
+.status-label {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #6BA3F7;
+}
+
+.eq-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4rpx;
+  height: 20rpx;
+}
+
+.eq-bar {
+  width: 4rpx;
+  height: 8rpx;
+  border-radius: 2rpx;
+  background: #6BA3F7;
+}
+
+.eq-bars--on .eq-bar {
+  animation: eq-dance 0.8s ease-in-out infinite alternate;
+}
+
+.eq-bars--on .eq-bar:nth-child(1) { animation-delay: 0s; }
+.eq-bars--on .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+.eq-bars--on .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes eq-dance {
+  from { height: 8rpx; }
+  to { height: 18rpx; }
+}
+
+.lyric-line {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #2D4A7A;
+  line-height: 1.35;
+}
+
+.meta {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 22rpx;
+  color: #8BA3C7;
+}
+
+.empty-title {
+  display: block;
+  font-size: 28rpx;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.empty-sub {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 22rpx;
+  color: #94A3B8;
+}
+
+.mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  flex-shrink: 0;
+  margin-left: 8rpx;
+}
+
+.act-btn {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  background: #6BA3F7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(107, 163, 247, 0.3);
+}
+
+.act-btn--plain {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 播放：实心三角 */
+.ico-play {
+  width: 0;
+  height: 0;
+  margin-left: 6rpx;
+  border-top: 14rpx solid transparent;
+  border-bottom: 14rpx solid transparent;
+  border-left: 22rpx solid #fff;
+}
+
+/* 暂停：双竖条，与切歌明显区分 */
+.ico-pause {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.pause-bar {
+  width: 8rpx;
+  height: 28rpx;
+  border-radius: 3rpx;
+  background: #fff;
+}
+
+/* 切歌：三角 + 竖线（|▶ / ◀|） */
+.ico-skip {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.ico-skip--next {
+  flex-direction: row;
+}
+
+.skip-tri {
+  width: 0;
+  height: 0;
+}
+
+.skip-tri--right {
+  border-top: 12rpx solid transparent;
+  border-bottom: 12rpx solid transparent;
+  border-left: 18rpx solid #6BA3F7;
+}
+
+.skip-bar {
+  width: 6rpx;
+  height: 24rpx;
+  border-radius: 2rpx;
+  background: #6BA3F7;
+}
+
+/* 列表：三横线 */
+.ico-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7rpx;
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.list-line {
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: #6BA3F7;
+}
+
+.list-line:nth-child(1) { width: 28rpx; }
+.list-line:nth-child(2) { width: 22rpx; }
+.list-line:nth-child(3) { width: 28rpx; }
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

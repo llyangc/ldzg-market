@@ -1,0 +1,17 @@
+[
+  {
+    "id": "banner1",
+    "image": "/assets/banners/banner1.jpg",
+    "title": "每日推荐"
+  },
+  {
+    "id": "banner2",
+    "image": "/assets/banners/banner2.jpg",
+    "title": "热门歌单"
+  },
+  {
+    "id": "banner3",
+    "image": "/assets/banners/banner3.jpg",
+    "title": "AI 音乐助手"
+  }
+]

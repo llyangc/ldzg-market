@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "ai-panel": "/components/ai-panel/ai-panel"
+  },
+  "navigationBarTitleText": "音乐助手"
+}

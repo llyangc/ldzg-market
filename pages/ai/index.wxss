@@ -1,0 +1,6 @@
+.ai-page {
+  height: 100vh;
+  padding: 24rpx;
+  box-sizing: border-box;
+  background: #f5f5f5;
+}

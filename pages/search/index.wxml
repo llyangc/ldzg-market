@@ -1,0 +1,269 @@
+<view class="search-page">
+  <!-- 顶栏搜索 -->
+  <view class="search-header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="search-top-row">
+      <view class="back-btn" bindtap="onBack">
+        <text class="back-arrow">‹</text>
+      </view>
+      <view class="search-input-wrap">
+        <view class="search-ico"></view>
+        <input
+          class="search-input"
+          placeholder="搜索歌曲、歌手、歌单"
+          value="{{keyword}}"
+          bindinput="onInput"
+          confirm-type="search"
+          bindconfirm="onSearch"
+          focus="{{!searched}}"
+        />
+        <text wx:if="{{keyword}}" class="clear-btn" catchtap="onClearInput">×</text>
+      </view>
+      <text wx:if="{{!searched}}" class="search-btn" bindtap="onSearch">{{searching ? '…' : '搜索'}}</text>
+    </view>
+
+    <!-- 搜索结果 Tab -->
+    <scroll-view wx:if="{{searched}}" scroll-x class="result-tabs" enable-flex show-scrollbar="{{false}}">
+      <view
+        wx:for="{{resultTabs}}"
+        wx:key="*this"
+        class="result-tab {{resultTab === index ? 'result-tab--on' : ''}}"
+        data-tab="{{index}}"
+        bindtap="onSwitchResultTab"
+      >{{item}}</view>
+    </scroll-view>
+  </view>
+
+  <!-- 未搜索：发现页 -->
+  <scroll-view scroll-y class="discover-scroll" wx:if="{{!searched}}">
+    <view class="quick-nav">
+      <view class="quick-item" data-type="singer" bindtap="onQuickTap">
+        <view class="quick-icon quick-icon--singer"></view>
+        <text>歌手</text>
+      </view>
+      <view class="quick-divider"></view>
+      <view class="quick-item" data-type="style" bindtap="onQuickTap">
+        <view class="quick-icon quick-icon--style"></view>
+        <text>曲风</text>
+      </view>
+      <view class="quick-divider"></view>
+      <view class="quick-item" data-type="zone" bindtap="onQuickTap">
+        <view class="quick-icon quick-icon--zone"></view>
+        <text>专区</text>
+      </view>
+      <view class="quick-divider"></view>
+      <view class="quick-item" data-type="identify" bindtap="onQuickTap">
+        <view class="quick-icon quick-icon--mic"></view>
+        <text>识曲</text>
+      </view>
+    </view>
+
+    <view class="promo-card">
+      <view class="promo-text">
+        <text class="promo-title">微音乐 · 在线畅听</text>
+        <text class="promo-sub">搜索歌曲，即刻播放</text>
+      </view>
+      <view class="promo-disc"></view>
+    </view>
+
+    <view class="section" wx:if="{{searchHistory.length}}">
+      <view class="section-head">
+        <text class="section-title">搜索历史</text>
+        <view class="section-actions">
+          <text class="link-btn" bindtap="onClearHistory">清除</text>
+          <text class="link-btn" bindtap="onToggleHistory">{{historyExpanded ? '收起' : '展开'}}</text>
+        </view>
+      </view>
+      <view class="tag-wrap {{historyExpanded ? 'tag-wrap--expanded' : ''}}">
+        <text
+          class="tag"
+          wx:for="{{searchHistory}}"
+          wx:key="*this"
+          data-keyword="{{item}}"
+          bindtap="onTapKeyword"
+        >{{item}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-title">猜你喜欢</text>
+        <text class="link-btn" bindtap="onRefreshGuess">换一批</text>
+      </view>
+      <view class="guess-grid">
+        <text
+          class="guess-item {{index < 2 ? 'guess-item--hot' : ''}}"
+          wx:for="{{guessKeywords}}"
+          wx:key="*this"
+          data-keyword="{{item}}"
+          bindtap="onTapKeyword"
+        >{{item}}</text>
+      </view>
+    </view>
+
+    <scroll-view scroll-x class="rank-scroll" enable-flex show-scrollbar="{{false}}">
+      <view class="rank-card">
+        <view class="rank-head">
+          <text class="rank-title">热搜榜</text>
+          <text class="rank-play">播放</text>
+        </view>
+        <view
+          class="rank-row"
+          wx:for="{{hotSearchList}}"
+          wx:key="rank"
+          data-keyword="{{item.text}}"
+          bindtap="onTapKeyword"
+        >
+          <text class="rank-num {{item.rank <= 3 ? 'rank-num--top' : ''}}">{{item.rank}}</text>
+          <text class="rank-name text-ellipsis">{{item.text}}</text>
+          <text wx:if="{{item.hot}}" class="rank-badge">热</text>
+        </view>
+      </view>
+
+      <view class="rank-card">
+        <view class="rank-head">
+          <text class="rank-title">热歌榜</text>
+          <text class="rank-play">播放</text>
+        </view>
+        <view
+          class="rank-row"
+          wx:for="{{hotSongList}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onPlaySong"
+        >
+          <text class="rank-num {{item.rank <= 3 ? 'rank-num--top' : ''}}">{{item.rank}}</text>
+          <view class="rank-song-info">
+            <text class="rank-name text-ellipsis">{{item.name}}</text>
+            <text class="rank-artist text-ellipsis">{{item.artist}}</text>
+          </view>
+          <text wx:if="{{item.hot}}" class="rank-badge">热</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="scroll-bottom"></view>
+  </scroll-view>
+
+  <!-- 搜索结果 -->
+  <scroll-view scroll-y class="result-scroll {{searched ? 'result-scroll--with-tabs' : ''}}" wx:if="{{searched}}">
+    <!-- 综合 -->
+    <block wx:if="{{resultTab === 0}}">
+      <view class="artist-card" wx:if="{{topArtist}}">
+        <image class="artist-avatar" src="{{topArtist.avatar || '/assets/icons/default-avatar.png'}}" mode="aspectFill" />
+        <view class="artist-info" data-name="{{topArtist.name}}" bindtap="onSearchArtist">
+          <text class="artist-label">歌手: {{topArtist.name}}</text>
+          <text class="artist-meta">{{topArtist.fansDisplay}}粉丝 · {{topArtist.songCount}}首</text>
+        </view>
+        <view
+          class="follow-btn {{topArtist.following ? 'follow-btn--on' : ''}}"
+          data-name="{{topArtist.name}}"
+          catchtap="onToggleFollow"
+        >{{topArtist.following ? '已关注' : '+ 关注'}}</view>
+      </view>
+
+      <view
+        class="album-row"
+        wx:for="{{playlists}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goPlaylist"
+      >
+        <image class="album-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="album-info">
+          <text class="album-title text-ellipsis">歌单: {{item.name}}</text>
+          <text class="album-meta text-ellipsis">{{item.trackCount}}首 · {{item.creator.nickname || '微音乐'}}</text>
+        </view>
+      </view>
+
+      <view class="pick-section" wx:if="{{displaySongs.length}}">
+        <view class="pick-head">
+          <text class="pick-title">单曲精选</text>
+          <text class="pick-play" bindtap="onPlayAllSongs">播放</text>
+        </view>
+        <view class="pick-row" wx:for="{{displaySongs}}" wx:key="id">
+          <view class="pick-main" data-id="{{item.id}}" bindtap="onPlaySong">
+            <text class="pick-name text-ellipsis">{{item.name}}</text>
+            <view class="pick-tags">
+              <text class="tag tag-hq">{{item.qualityTag}}</text>
+              <text class="pick-artist text-ellipsis">{{item.artist}}</text>
+            </view>
+            <text wx:if="{{item.hotTag}}" class="pick-hot">{{item.hotTag}}</text>
+          </view>
+          <view class="pick-actions">
+            <view class="act-like" data-id="{{item.id}}" catchtap="onToggleLike">
+              <image class="like-ico" src="{{item.isLiked ? '/assets/icons/ic-favorite-on.png' : '/assets/icons/ic-favorite.png'}}" />
+              <text>{{item.likeCountDisplay}}</text>
+            </view>
+            <image class="act-play" src="/assets/icons/ic-play.png" data-id="{{item.id}}" catchtap="onPlaySong" />
+            <text class="act-more" data-id="{{item.id}}" data-name="{{item.name}}" catchtap="onSongMore">···</text>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!displaySongs.length && !playlists.length && !topArtist && !searching}}" class="empty-block">未找到「{{keyword}}」相关结果</view>
+    </block>
+
+    <!-- 单曲 -->
+    <block wx:elif="{{resultTab === 1}}">
+      <view class="pick-section pick-section--flat">
+        <view class="pick-head">
+          <text class="pick-title">单曲</text>
+          <text class="pick-play" bindtap="onPlayAllSongs">播放全部</text>
+        </view>
+        <view class="pick-row" wx:for="{{displaySongs}}" wx:key="id">
+          <view class="pick-main" data-id="{{item.id}}" bindtap="onPlaySong">
+            <text class="pick-name text-ellipsis">{{item.name}}</text>
+            <view class="pick-tags">
+              <text class="tag tag-hq">{{item.qualityTag}}</text>
+              <text class="pick-artist text-ellipsis">{{item.artist}}</text>
+            </view>
+          </view>
+          <view class="pick-actions">
+            <image class="act-play" src="/assets/icons/ic-play.png" data-id="{{item.id}}" catchtap="onPlaySong" />
+          </view>
+        </view>
+        <view wx:if="{{!displaySongs.length}}" class="empty-block">暂无匹配单曲</view>
+      </view>
+    </block>
+
+    <!-- 歌单 -->
+    <block wx:elif="{{resultTab === 2}}">
+      <view
+        class="album-row album-row--list"
+        wx:for="{{playlists}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goPlaylist"
+      >
+        <image class="album-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="album-info">
+          <text class="album-title text-ellipsis">{{item.name}}</text>
+          <text class="album-meta text-ellipsis">{{item.trackCount}}首 · {{item.playCount}}播放</text>
+          <text class="album-desc text-ellipsis">{{item.description}}</text>
+        </view>
+      </view>
+      <view wx:if="{{!playlists.length}}" class="empty-block">暂无匹配歌单</view>
+    </block>
+
+    <!-- 歌手 -->
+    <block wx:else>
+      <view class="artist-card artist-card--list" wx:for="{{artists}}" wx:key="id">
+        <image class="artist-avatar" src="{{item.avatar || '/assets/icons/default-avatar.png'}}" mode="aspectFill" />
+        <view class="artist-info" data-name="{{item.name}}" bindtap="onSearchArtist">
+          <text class="artist-label">{{item.name}}</text>
+          <text class="artist-meta">{{item.fansDisplay}}粉丝 · {{item.songCount}}首</text>
+        </view>
+        <view
+          class="follow-btn {{item.following ? 'follow-btn--on' : ''}}"
+          data-name="{{item.name}}"
+          catchtap="onToggleFollow"
+        >{{item.following ? '已关注' : '+ 关注'}}</view>
+      </view>
+      <view wx:if="{{!artists.length}}" class="empty-block">暂无匹配歌手</view>
+    </block>
+
+    <view class="scroll-bottom"></view>
+  </scroll-view>
+
+  <mini-player id="miniPlayer" bind:openlist="onOpenPlaylistTab" />
+</view>

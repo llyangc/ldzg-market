@@ -1,0 +1,23 @@
+<view class="login-page">
+  <view class="login-card">
+    <text class="title">微信授权登录</text>
+    <text class="desc">点击后将弹出微信授权框，自动获取你的头像和昵称</text>
+
+    <view wx:if="{{isLoggedIn && userInfo}}" class="logged-preview">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <text class="logged-name">{{userInfo.nickName}}</text>
+      <text class="logged-tip">当前已登录</text>
+    </view>
+
+    <button
+      wx:if="{{!isLoggedIn}}"
+      class="submit"
+      bindtap="onWxAuthorize"
+      loading="{{submitting}}"
+      disabled="{{submitting}}"
+    >
+      微信授权登录
+    </button>
+    <button wx:else class="logout" bindtap="onLogout">退出登录</button>
+  </view>
+</view>

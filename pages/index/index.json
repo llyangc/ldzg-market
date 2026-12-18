@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "mini-player": "/components/mini-player/mini-player",
+    "ai-panel": "/components/ai-panel/ai-panel",
+    "profile-panel": "/components/profile-panel/profile-panel"
+  },
+  "navigationStyle": "custom"
+}

@@ -1,0 +1,5 @@
+module.exports = {
+  API_KEY: 'your-deepseek-api-key',
+  BASE_URL: 'https://api.deepseek.com',
+  MODEL: 'deepseek-chat'
+}

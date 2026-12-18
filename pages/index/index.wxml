@@ -1,0 +1,283 @@
+<view class="main-page">
+  <!-- 顶栏 -->
+  <view class="header" style="padding-top: {{statusBarHeight}}px;">
+    <text class="logo">微音乐</text>
+    <view class="header-right">
+      <image class="hdr-icon" src="/assets/icons/ic-search.png" bindtap="goSearch" />
+      <view class="hdr-user" bindtap="goLogin">
+        <image class="hdr-avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 顶部 Tab（5 页，可横滑） -->
+  <scroll-view scroll-x class="top-tabs-scroll" enable-flex show-scrollbar="{{false}}">
+    <view class="top-tabs">
+      <view
+        wx:for="{{tabs}}"
+        wx:key="*this"
+        class="top-tab {{tabIndex === index ? 'top-tab--on' : ''}}"
+        data-index="{{index}}"
+        bindtap="onTabTap"
+      >{{item}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 滑动切换五页 -->
+  <swiper class="page-swiper" style="height: {{swiperHeight}}px;" current="{{tabIndex}}" bindchange="onSwiperChange">
+    <!-- ===== 首页（参考深色信息流排版） ===== -->
+    <swiper-item>
+      <scroll-view scroll-y class="home-scroll home-dark" style="height: {{swiperHeight}}px;" enhanced show-scrollbar="{{false}}">
+        <!-- 搜索入口：Tab 与 Banner/歌单之间 -->
+        <view class="home-search-entry" bindtap="goSearch">
+          <view class="home-search-box">
+            <view class="home-search-ico"></view>
+            <text class="home-search-ph">搜索歌曲、歌手、歌单</text>
+          </view>
+        </view>
+
+        <!-- 课程模块：海报轮播 -->
+        <swiper class="home-banner-swiper" indicator-dots autoplay circular interval="4500" indicator-color="rgba(255,255,255,.35)" indicator-active-color="#fff">
+          <swiper-item wx:for="{{banners}}" wx:key="id">
+            <view class="banner-card">
+              <image class="banner-card-img" src="{{item.image}}" mode="aspectFill" />
+              <view class="banner-card-mask"></view>
+              <text class="banner-card-title">{{item.title}}</text>
+            </view>
+          </swiper-item>
+        </swiper>
+
+        <!-- 横向精选大卡 -->
+        <scroll-view scroll-x class="feat-scroll" enable-flex show-scrollbar="{{false}}">
+          <view class="feat-card" wx:for="{{recommendPlaylists}}" wx:key="id" data-id="{{item.id}}" bindtap="goPlaylistDetail">
+            <image class="feat-cover" src="{{item.cover}}" mode="aspectFill" />
+            <view class="feat-mask"></view>
+            <text class="feat-title">{{item.name}}</text>
+            <text class="feat-sub">{{item.playCount}}次播放</text>
+          </view>
+        </scroll-view>
+
+        <!-- 课程模块：音乐推荐（纵向列表，与轮播/grid不同） -->
+        <view class="home-section-title">根据你喜爱的歌曲推荐</view>
+        <view class="home-song-list">
+          <view class="home-song-row" wx:for="{{displaySongs}}" wx:key="id" data-id="{{item.id}}" bindtap="onPlaySong">
+            <image class="row-cover" src="{{item.cover}}" mode="aspectFill" />
+            <view class="row-body">
+              <text class="row-title text-ellipsis">{{item.name}}</text>
+              <view class="row-meta">
+                <text class="row-artist text-ellipsis">{{item.artist}}</text>
+                <text class="tag-hq">SQ</text>
+              </view>
+            </view>
+            <image class="row-play-btn" src="/assets/icons/ic-play.png" data-id="{{item.id}}" catchtap="onPlaySong" />
+          </view>
+        </view>
+
+        <!-- 艺人推荐条 -->
+        <view class="artist-bar" data-id="{{displaySongs[0].id}}" bindtap="onPlaySong" wx:if="{{displaySongs.length}}">
+          <image class="artist-avatar" src="{{displaySongs[0].cover}}" mode="aspectFill" />
+          <text class="artist-text">周杰伦等艺人热门金曲</text>
+          <text class="artist-arrow">›</text>
+        </view>
+
+        <!-- 底部歌单网格 -->
+        <view class="home-section-title">热门歌单</view>
+        <view class="home-pl-grid">
+          <view class="grid-pl" wx:for="{{recommendPlaylists}}" wx:key="id" data-id="{{item.id}}" bindtap="goPlaylistDetail">
+            <view class="grid-cover-wrap">
+              <image class="grid-cover" src="{{item.cover}}" mode="aspectFill" />
+              <text class="grid-count">{{item.playCount}}</text>
+            </view>
+            <text class="grid-name text-ellipsis">{{item.name}}</text>
+          </view>
+        </view>
+
+        <view class="home-scroll-bottom"></view>
+      </scroll-view>
+    </swiper-item>
+
+    <!-- ===== 播放器页（唱片机风格） ===== -->
+    <swiper-item>
+      <scroll-view scroll-y class="tab-scroll player-tab" style="height: {{swiperHeight}}px;" enhanced show-scrollbar="{{false}}">
+        <block wx:if="{{currentSong}}">
+          <!-- 唱片 / 歌词切换区 -->
+          <view class="player-stage">
+            <view class="player-bg-glow"></view>
+
+            <block wx:if="{{playerView === 'disc'}}">
+              <view class="vinyl-wrap">
+                <view class="tonearm {{isPlaying ? 'tonearm-on' : ''}}"></view>
+                <view class="vinyl-disc {{coverRotating ? 'disc-spin' : ''}}" catchtap="onTogglePlayerView">
+                  <view class="vinyl-ring vinyl-ring--1"></view>
+                  <view class="vinyl-ring vinyl-ring--2"></view>
+                  <view class="vinyl-ring vinyl-ring--3"></view>
+                  <image class="vinyl-cover" src="{{currentSong.cover}}" mode="aspectFill" />
+                  <view class="vinyl-hole"></view>
+                </view>
+                <view class="vinyl-shadow"></view>
+              </view>
+              <text class="stage-hint">点击唱片查看歌词</text>
+            </block>
+
+            <block wx:else>
+              <view class="lyric-stage" catchtap="onTogglePlayerView">
+                <scroll-view
+                  scroll-y
+                  class="lyric-stage-scroll"
+                  scroll-into-view="{{lyricScrollId}}"
+                  scroll-with-animation
+                >
+                  <view
+                    wx:for="{{lyricLines}}"
+                    wx:key="index"
+                    id="lyric-{{index}}"
+                    class="lyric-stage-row {{currentLyricIndex===index?'lyric-stage-on':''}}"
+                  >{{item.text}}</view>
+                </scroll-view>
+                <text class="stage-hint">点击返回封面</text>
+              </view>
+            </block>
+          </view>
+
+          <!-- 歌曲信息 -->
+          <view class="player-info-row">
+            <view class="player-info-main">
+              <text class="p-name text-ellipsis">{{currentSong.name}}</text>
+              <view class="p-artist-row">
+                <text class="p-artist text-ellipsis">{{currentSong.artist}}</text>
+                <text class="p-follow {{isFollowing ? 'p-follow-on' : ''}}" catchtap="onToggleFollow">关注</text>
+              </view>
+            </view>
+          </view>
+
+          <!-- 互动按钮（进度条上方） -->
+          <view class="player-action-row">
+            <view class="action-item" catchtap="goCommentPage">
+              <view class="action-ico-cmt"></view>
+              <text class="action-num">{{commentCountDisplay}}</text>
+            </view>
+            <view class="action-item" catchtap="onToggleFavorite">
+              <view class="action-ico-collect {{isFavorite ? 'action-ico-collect--on' : ''}}"></view>
+              <text class="action-num">{{favoriteCountDisplay}}</text>
+            </view>
+            <view class="action-item" catchtap="onToggleLike">
+              <image class="action-ico" src="{{isLiked ? '/assets/icons/ic-favorite-on.png' : '/assets/icons/ic-favorite.png'}}" />
+              <text class="action-num">{{likeCountDisplay}}</text>
+            </view>
+            <view class="action-item" catchtap="onShareSong">
+              <view class="action-ico-share"></view>
+              <text class="action-num">{{shareCountDisplay}}</text>
+            </view>
+          </view>
+
+          <!-- 进度条 -->
+          <view class="progress-wrap">
+            <slider
+              min="0"
+              max="{{duration}}"
+              value="{{currentTime}}"
+              activeColor="#6BA3F7"
+              backgroundColor="#D6EBFF"
+              block-color="#6BA3F7"
+              block-size="16"
+              bindchange="onSliderChange"
+              bindchanging="onSliderChanging"
+            />
+            <view class="time-row">
+              <text class="time-text">{{currentTimeText}}</text>
+              <text class="quality-tag">极高音质</text>
+              <text class="time-text">{{durationText}}</text>
+            </view>
+          </view>
+
+          <!-- 主控播 -->
+          <view class="ctrl-bar-vinyl">
+            <view class="ctrl-skip ctrl-skip--prev" bindtap="onPrev">
+              <view class="skip-bar ctrl-skip-bar"></view>
+              <view class="skip-tri skip-tri--left ctrl-skip-tri"></view>
+            </view>
+            <view class="ctrl-play-vinyl" bindtap="onTogglePlay">
+              <view wx:if="{{isPlaying}}" class="ico-pause ctrl-ico-pause">
+                <view class="pause-bar ctrl-pause-bar"></view>
+                <view class="pause-bar ctrl-pause-bar"></view>
+              </view>
+              <view wx:else class="ico-play ctrl-ico-play"></view>
+            </view>
+            <view class="ctrl-skip ctrl-skip--next" bindtap="onNext">
+              <view class="skip-tri skip-tri--right ctrl-skip-tri"></view>
+              <view class="skip-bar ctrl-skip-bar"></view>
+            </view>
+          </view>
+
+          <view class="ctrl-mode-row">
+            <image
+              class="ctrl-mode-ico"
+              src="{{playMode === 'loop' ? '/assets/icons/ic-loop-one.png' : '/assets/icons/ic-loop.png'}}"
+              bindtap="onToggleMode"
+            />
+            <text class="ctrl-mode-txt">{{playMode === 'loop' ? '单曲循环' : '顺序播放'}}</text>
+          </view>
+        </block>
+        <view wx:else class="player-empty">
+          <view class="vinyl-disc vinyl-disc--empty">
+            <view class="vinyl-ring vinyl-ring--1"></view>
+            <view class="vinyl-ring vinyl-ring--2"></view>
+            <text class="empty-vinyl-txt">选一首歌曲</text>
+          </view>
+          <text class="empty-tip">请先在首页选择歌曲播放</text>
+        </view>
+        <view class="scroll-bottom"></view>
+      </scroll-view>
+    </swiper-item>
+
+    <!-- ===== 播放列表页（播放历史） ===== -->
+    <swiper-item>
+      <scroll-view scroll-y class="tab-scroll" style="height: {{swiperHeight}}px;">
+        <view class="list-head">
+          <text class="block-title">播放历史</text>
+          <text class="list-clear" bindtap="onClearHistory">清空</text>
+        </view>
+
+        <view wx:if="{{historyList.length===0}}" class="empty-tip">暂无播放记录</view>
+
+        <view
+          wx:for="{{historyList}}"
+          wx:key="id"
+          class="history-row {{currentSong && currentSong.id===item.id ? 'history-on' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onPlayHistoryItem"
+        >
+          <image class="history-cover" src="{{item.cover}}" mode="aspectFill" />
+          <view class="history-info">
+            <text class="history-name text-ellipsis">{{item.name}}</text>
+            <text class="history-artist text-ellipsis">{{item.artist}}</text>
+          </view>
+          <text wx:if="{{currentSong && currentSong.id===item.id && isPlaying}}" class="playing-badge">播放中</text>
+          <text class="history-del" data-id="{{item.id}}" catchtap="onDeleteHistoryItem">删除</text>
+        </view>
+        <view class="scroll-bottom"></view>
+      </scroll-view>
+    </swiper-item>
+
+    <!-- ===== 音乐助手 ===== -->
+    <swiper-item>
+      <view class="tab-page-wrap" style="height: {{swiperHeight}}px;">
+        <ai-panel id="aiPanel" />
+      </view>
+    </swiper-item>
+
+    <!-- ===== 个人中心 ===== -->
+    <swiper-item>
+      <view class="tab-page-wrap" style="height: {{swiperHeight}}px;">
+        <profile-panel
+          id="profilePanel"
+          bind:openplaylist="onOpenPlaylistTab"
+          bind:openassistant="onOpenAssistantTab"
+        />
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 底部迷你播放器 -->
+  <mini-player id="miniPlayer" bind:openplayer="onOpenPlayerTab" bind:openlist="onOpenPlaylistTab" />
+</view>
